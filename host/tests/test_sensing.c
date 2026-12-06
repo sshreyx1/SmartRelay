@@ -11,7 +11,8 @@
  * Checked:
  *   - a capture needs PIR and the sound pin high in the same poll
  *   - no capture for 5 s after one, also when the millisecond counter wraps
- *   - each leaf of the weather tree, and its labels
+ *   - DHT22 and light read every 2.1 s (NFR8), each leaf of the weather tree,
+ *     and its labels
  *   - a capture carries the weather label, temperature, humidity and light
  *   - a failed or stale DHT22 gives "unknown" weather and missing readings
  *   - a failed recording leaves the sound fields unknown and still starts the
@@ -340,6 +341,21 @@ static void test_dht_out_of_range_rejected (void)
     CHECK(-1 == sensing_env()->weather);
 }
 
+static void test_env_poll_period (void)
+{
+    const uint32_t good_before = sensing_env()->dht_good;
+    b_s_dht_ok                 = true;
+    s_dht_temp                 = 25.0f;
+    s_dht_hum                  = 60.0f;
+
+    s_now_ms = 130000u;
+    CHECK(sensing_env_poll(130000u));
+    CHECK(!sensing_env_poll(130000u + SENSING_DHT_PERIOD_MS - 1u));
+    CHECK(sensing_env_poll(130000u + SENSING_DHT_PERIOD_MS));
+    CHECK(good_before + 2u == sensing_env()->dht_good);
+    CHECK(2100u == SENSING_DHT_PERIOD_MS);
+}
+
 static void test_failed_recording (void)
 {
     capture_meta_t meta;
@@ -371,6 +387,7 @@ int main (void)
     RUN(test_capture_carries_weather);
     RUN(test_dht_failure_gives_unknown_weather);
     RUN(test_dht_out_of_range_rejected);
+    RUN(test_env_poll_period);
     RUN(test_failed_recording);
     RUN(test_cooldown_across_counter_wrap);
     return SUMMARY();
