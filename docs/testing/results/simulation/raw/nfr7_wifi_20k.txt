@@ -1,0 +1,2 @@
+$ experiments one radio=wifi hops=2 loss=0.1 size=20000 trials=40 gap=10 gapmax=10 pollto=200 polls=40
+wifi hops=2 loss=0.10 gap=10..10 pollto=200 polls=40 copies=1 taildup=4 cs=0 base=0 size=20000 | ok 40/40 (100%) t_med=5.5s rounds=4.28 sent/frag=1.51 air=0.7s fail[polls=0 stall=0 cap=0] bad_files=0

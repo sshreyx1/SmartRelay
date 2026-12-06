@@ -1,0 +1,9 @@
+$ SIZE=20000 host/integration/run_integration.sh 0.2
+fake LR1121: node 2 on udp 47102, loss 20%
+[sender] photos/test.jpg: done, 20000 bytes, crc b2abdb51, 83 frags, 3 rounds, 26 resent, 64.3 s
+[node 2] mesh stats: tx 114 rx 12 delivered 3 relayed 9 dup 0 rx_error 13 filtered 0
+fake LR1121: node 1 on udp 47101, loss 20%
+[receiver] got inbox/72/n2_29357.bin from node 2: 20000 bytes, crc b2abdb51 verified, 1 dup
+[node 1] mesh stats: tx 28 rx 93 delivered 88 relayed 0 dup 5 rx_error 3 filtered 0
+RX_FILE=inbox/72/n2_29357.bin
+INTEGRATION PASS: received file is byte-for-byte identical (loss 0.2)

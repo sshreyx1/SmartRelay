@@ -77,6 +77,13 @@ add_executable(experiments experiments/experiments.c)
 target_link_libraries(experiments sim)
 target_compile_options(experiments PRIVATE -Wall -Wextra -O2 -g ${SAN})
 
+# Raw WiFi mesh throughput and delivery over the boards' neighbour table
+# (NFR4, NFR5, T1): ./wifi_flood loss=0.2 packets=200
+add_executable(wifi_flood experiments/wifi_flood.c)
+target_include_directories(wifi_flood PRIVATE ${ROOT}/third_party/wifi_mesh)
+target_link_libraries(wifi_flood sim)
+target_compile_options(wifi_flood PRIVATE ${WARN} -O2 -g ${SAN})
+
 enable_testing()
 add_test(NAME units COMMAND test_units)
 add_test(NAME audio_features COMMAND test_audio)

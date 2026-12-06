@@ -1,0 +1,9 @@
+$ SIZE=20000 host/integration/run_wifi_integration.sh 0.2
+fake WST: node 5 (WST-5 MAC) on udp 47205, loss 20%
+[sender] samples/img_00.jpg: done, 20000 bytes, crc e2ce9cc6, 85 frags, 5 rounds, 54 resent, 6.6 s
+[node 5] mesh stats: tx 152 rx 97 delivered 5 relayed 0 dup 92 rx_error 0 filtered 8
+fake WST: node 1 (WST-1 MAC) on udp 47201, loss 20%
+[receiver] got inbox/01/n5_00444.bin from node 5: 20000 bytes, crc e2ce9cc6 verified, 2 dup
+[node 1] mesh stats: tx 6 rx 102 delivered 93 relayed 0 dup 9 rx_error 0 filtered 123
+RX_FILE=inbox/01/n5_00444.bin
+WIFI INTEGRATION PASS: E -> C -> A, received file is byte-for-byte identical (loss 0.2)

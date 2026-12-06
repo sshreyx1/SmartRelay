@@ -1,0 +1,29 @@
+$ wifi_flood loss=0.2 packets=200 trials=20
+wifi_flood: E -> A over the boards' WiFi neighbour table, loss=0.20 per link, 200 x 240 B, gap=0 ms, 20 trials, seed=1
+trial  0: sent 200, delivered 100 (50.0%), 19.5 packets/s
+trial  1: sent 200, delivered 93 (46.5%), 18.1 packets/s
+trial  2: sent 200, delivered 106 (53.0%), 21.1 packets/s
+trial  3: sent 200, delivered 93 (46.5%), 18.1 packets/s
+trial  4: sent 200, delivered 101 (50.5%), 19.8 packets/s
+trial  5: sent 200, delivered 87 (43.5%), 17.3 packets/s
+trial  6: sent 200, delivered 91 (45.5%), 17.6 packets/s
+trial  7: sent 200, delivered 90 (45.0%), 17.5 packets/s
+trial  8: sent 200, delivered 107 (53.5%), 21.2 packets/s
+trial  9: sent 200, delivered 98 (49.0%), 19.1 packets/s
+trial 10: sent 200, delivered 101 (50.5%), 19.7 packets/s
+trial 11: sent 200, delivered 107 (53.5%), 20.9 packets/s
+trial 12: sent 200, delivered 90 (45.0%), 17.5 packets/s
+trial 13: sent 200, delivered 90 (45.0%), 17.5 packets/s
+trial 14: sent 200, delivered 89 (44.5%), 17.3 packets/s
+trial 15: sent 200, delivered 96 (48.0%), 19.0 packets/s
+trial 16: sent 200, delivered 91 (45.5%), 17.7 packets/s
+trial 17: sent 200, delivered 86 (43.0%), 16.9 packets/s
+trial 18: sent 200, delivered 92 (46.0%), 18.0 packets/s
+trial 19: sent 200, delivered 89 (44.5%), 17.4 packets/s
+summary: delivered mean 47.4% (worst 43.0%), rate mean 18.6 packets/s (worst 16.9) = 4.5 KB/s of payload
+mesh counters, last trial:
+  node 1: sent 3, relayed 0, delivered 89, duplicates 97, rxerr 101, queue full 0
+  node 2: sent 0, relayed 86, delivered 0, duplicates 39, rxerr 88, queue full 0
+  node 3: sent 0, relayed 124, delivered 0, duplicates 92, rxerr 144, queue full 0
+  node 4: sent 0, relayed 123, delivered 0, duplicates 92, rxerr 143, queue full 0
+  node 5: sent 200, relayed 2, delivered 0, duplicates 88, rxerr 116, queue full 0

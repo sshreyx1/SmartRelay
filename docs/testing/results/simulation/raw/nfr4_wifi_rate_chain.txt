@@ -1,0 +1,29 @@
+$ wifi_flood loss=0 packets=200 trials=20 chain=1
+wifi_flood: E -> A over E-C-A only, loss=0.00 per link, 200 x 240 B, gap=0 ms, 20 trials, seed=1
+trial  0: sent 200, delivered 200 (100.0%), 39.5 packets/s
+trial  1: sent 200, delivered 194 (97.0%), 38.3 packets/s
+trial  2: sent 200, delivered 189 (94.5%), 37.3 packets/s
+trial  3: sent 200, delivered 198 (99.0%), 39.1 packets/s
+trial  4: sent 200, delivered 192 (96.0%), 37.9 packets/s
+trial  5: sent 200, delivered 200 (100.0%), 39.5 packets/s
+trial  6: sent 200, delivered 192 (96.0%), 37.9 packets/s
+trial  7: sent 200, delivered 178 (89.0%), 35.1 packets/s
+trial  8: sent 200, delivered 190 (95.0%), 37.5 packets/s
+trial  9: sent 200, delivered 200 (100.0%), 39.5 packets/s
+trial 10: sent 200, delivered 185 (92.5%), 36.5 packets/s
+trial 11: sent 200, delivered 194 (97.0%), 38.3 packets/s
+trial 12: sent 200, delivered 200 (100.0%), 39.5 packets/s
+trial 13: sent 200, delivered 183 (91.5%), 36.1 packets/s
+trial 14: sent 200, delivered 193 (96.5%), 38.1 packets/s
+trial 15: sent 200, delivered 198 (99.0%), 39.1 packets/s
+trial 16: sent 200, delivered 195 (97.5%), 38.5 packets/s
+trial 17: sent 200, delivered 193 (96.5%), 38.2 packets/s
+trial 18: sent 200, delivered 184 (92.0%), 36.2 packets/s
+trial 19: sent 200, delivered 198 (99.0%), 39.1 packets/s
+summary: delivered mean 96.4% (worst 89.0%), rate mean 38.1 packets/s (worst 35.1) = 9.1 KB/s of payload
+mesh counters, last trial:
+  node 1: sent 3, relayed 0, delivered 198, duplicates 3, rxerr 0, queue full 0
+  node 2: sent 0, relayed 0, delivered 0, duplicates 0, rxerr 0, queue full 0
+  node 3: sent 0, relayed 201, delivered 0, duplicates 3, rxerr 2, queue full 0
+  node 4: sent 0, relayed 0, delivered 0, duplicates 0, rxerr 0, queue full 0
+  node 5: sent 200, relayed 3, delivered 0, duplicates 196, rxerr 2, queue full 0

@@ -1,0 +1,2 @@
+$ experiments one radio=lora hops=2 loss=0.1 size=20000 trials=40
+lora hops=2 loss=0.10 gap=500..500 pollto=1500 polls=30 copies=1 taildup=4 cs=0 base=0 size=20000 | ok 40/40 (100%) t_med=149.3s rounds=5.38 sent/frag=1.81 air=109.3s fail[polls=0 stall=0 cap=0] bad_files=0
