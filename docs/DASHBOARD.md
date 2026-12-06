@@ -104,7 +104,7 @@ streams their output, and keeps each suite's last result.
 | --- | --- | --- |
 | Live pipeline check | three simulated transfers through the real parser, then eight checks on what was stored: size rule (LoRa under 1024 B, WiFi above), 2-hop relay through nodes 3 and 4, NACK and selective resend, laptop CRC-32, SIMULATED tag. The captures then appear in the gallery | about 10 s |
 | Backend and dashboard API | `pytest backend/tests` | about 25 s |
-| Firmware logic on the laptop | CMake build of `host/` and `ctest`: ALFP, mesh filtering, uplink, audio features and the real mesh code over a fake radio with 20% loss | 1–2 min the first time |
+| Firmware logic on the laptop | CMake build of `host/` and `ctest`: ALFP, mesh filtering, uplink, audio features, the capture trigger and weather label, and the real mesh code over a fake radio with 20% loss | 1–2 min the first time |
 | BARR-C:2018 coding standard | `tools/check_style.sh` | about 30 s |
 | Everything | `tools/run_all_tests.sh` | 2–4 min |
 

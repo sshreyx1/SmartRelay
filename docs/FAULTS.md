@@ -64,7 +64,7 @@ Names in `code` are what the serial console prints; `s` prints the counters.
 | ALFP file size | 512 fragments | refused with `TOO_BIG` |
 | Audio DMA ring | 16 KB, about 0.5 s at 16 kHz | samples counted as lost |
 | Open SD files | 8 | open fails, reported as an SD error |
-| Task stacks | comms 8 192 B, usb_owner 3 072 B, sensors 8 192 B | least free seen: 5 040, 2 192 and 7 392 B (19 Nov, 60 min) |
+| Task stacks | comms 8 192 B, usb_owner 3 072 B, sensors 8 192 B | least free seen: comms 5 040 B (19 Nov, 60 min), usb_owner 2 008 B (25 Nov, node 4), sensors 7 392 B ([LOG_SUMMARY](testing/results/2026-11-25-five-nodes/LOG_SUMMARY.md)) |
 
 ## Known gaps
 
@@ -72,5 +72,9 @@ Names in `code` are what the serial console prints; `s` prints the counters.
   radio until it is rebooted. A health check that re-initialises the radio when no packet has been
   heard for 30 s would close this.
 - A disconnected microphone is not detected; captures are classified as ambient.
+- The trigger cooldown is compared as a signed 32-bit time difference. If a node goes 24.8 days
+  (2^31 ms) without a capture, the dual trigger stays blocked until the millisecond counter wraps,
+  24.8 days later. Found while writing `test_sensing`, confirmed against the unchanged `sensing.c`,
+  not fixed. Clearing the cooldown once it has passed would close this.
 - Concurrent LoRa transfers share one channel with no listen-before-talk; they slow each other down but
   ALFP still completes them (25 Nov: up to three nodes sending at once).

@@ -349,10 +349,10 @@ Or open the dashboard's **Tests** tab and press **Run**: each suite's output and
 
 | Level | What it proves |
 | --- | --- |
-| Host unit tests | packet formats, CRCs, loss, corruption, radio choice, outbox, uplink, classifier |
+| Host unit tests | packet formats, CRCs, loss, corruption, radio choice, outbox, uplink, classifier, capture trigger and weather label |
 | Mesh integration | the real LoRa and WiFi mesh C code, as separate processes with 20% loss: the file arrives byte-for-byte identical, including E → C → A multi-hop |
 | Backend and pipeline | parser, telemetry and photo joining, transfer events, dashboard API; simulated transfers checked end to end |
-| Simulator experiments | the timing values in the protocol (`docs/results/`, `docs/figures/`) |
+| Simulator experiments | the timing values in the protocol (`docs/results/`, `docs/figures/`), and the requirements not measured on the boards: a 20 KB capture in 5.5 s over WiFi and 149 s over LoRa; the WiFi packet-rate and first-pass targets (NFR4, NFR5) are not met in simulation ([results](docs/testing/results/simulation/RESULTS.md)) |
 | Hardware, 19 Nov | nodes 1 and 2 on the dual-core build: a 60-minute soak delivered 107 of 107 files |
 | Hardware, 25 Nov | all five nodes on the dual-core build: 256 file transfers, none lost, through multi-hop relaying, 30% packet loss, bridge outages and LoRa fallback |
 
@@ -415,7 +415,7 @@ CSC09. Module owners as recorded in the source and bring-up notes:
 | --- | --- |
 | Shreya | ALFP, microSD storage, integration |
 | Mridula | LoRa mesh |
-| Goutham | WiFi mesh |
+| Goutham | WiFi mesh, USB bridge link, backend and dashboard |
 | Rhaylene | sound trigger, audio features, sound classifier |
 | Maryam | PIR, DHT22, weather label |
 

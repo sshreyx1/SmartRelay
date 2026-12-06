@@ -27,8 +27,9 @@ python -m pytest backend/tests ml/tests
 | Transfers | `test_transfer.c`: loss, corruption, resume, radio choice at every size boundary, no radio change mid-transfer, bridge reboot |
 | Filtering | `test_filtering.c`: duplicates, packets for other nodes, 30% loss, heartbeat |
 | USB uplink | `test_uplink.c` and `tools/test_bridge_receiver.py` |
-| Sensing | `test_audio.c` (streaming features against the original microphone code), sound features, model against the Python twin, image choice, sound label tables, capture ids |
+| Sensing | `test_sensing.c` (the real `sensing.c`: PIR and sound dual trigger, 5 s cooldown, DHT22 every 2.1 s, weather tree, readings copied into the capture), `test_audio.c` (streaming features against the original microphone code), sound features, model against the Python twin, image choice, sound label tables, capture ids |
 | Real mesh code | `host/integration/`: the real `lora_mesh.c` and `wifi_mesh.c` in separate processes over a fake radio, with 20% loss; WiFi runs E → C → A through the topology filter |
+| Requirement simulations | `host/experiments/run_requirement_sims.sh`: WiFi packet rate and first-pass delivery (`wifi_flood.c`) and 20 KB transfers for NFR4, NFR5, NFR7 and T1; [results](testing/results/simulation/RESULTS.md) |
 | Backend | `backend/tests/`: sound labels, joining telemetry with images, transfer events, verification tool |
 | ML tools | `ml/tests/` |
 
@@ -51,6 +52,10 @@ python -m pytest backend/tests ml/tests
 
 No hardware test has been run on these final images. How the restyled code was checked against
 the code before it: [CODING_STANDARD.md](CODING_STANDARD.md#verification).
+
+Re-run on 6 December 2026 on macOS after `test_sensing` was added: style passed, 15 of 15 host tests
+including integration, 46 backend and 10 ML tests passed, dashboard built
+([testing/README.md](testing/README.md#results-on-the-final-code-6-december-2026-macos)).
 
 ## Hardware results (19 November 2026)
 
@@ -80,11 +85,16 @@ are simulation results, not field measurements. Raw data is in `results/`; chart
 
 ![Completion under loss](figures/fig6_loss_sweep.png)
 
+The requirements that were not measured on the boards (NFR4, NFR5, NFR7, T1) have their own runs in
+[testing/results/simulation/](testing/results/simulation/RESULTS.md). NFR7 is met in simulation;
+NFR4 and NFR5 are not.
+
 ## Hardware results (25 November 2026)
 
 All five boards on the dual-core build (commit `463f028`, before the coding-standard restyle). Full
 report and 53 raw logs: [testing/results/2026-11-25-five-nodes/](testing/results/2026-11-25-five-nodes/REPORT.md).
-Procedure: [testing/HARDWARE_TEST.md](testing/HARDWARE_TEST.md).
+Procedure: [testing/HARDWARE_TEST.md](testing/HARDWARE_TEST.md). Per-node figures counted from the
+logs: [LOG_SUMMARY.md](testing/results/2026-11-25-five-nodes/LOG_SUMMARY.md).
 
 | Measure | Result |
 | --- | --- |
@@ -110,7 +120,14 @@ Every requirement with its test and evidence: [testing/TRACEABILITY.md](testing/
 - **WiFi failing during a transfer** was shown on hardware by removing the relay (25 Nov, Step 6B):
   the transfer gave up and was delivered over LoRa. Removing the ESP-01 itself was not tried.
 - **ESP-01 physically removed** on the dual-core build: not run.
-- **Size ladder:** only the 1024 B and 65,536 B payloads were run through the real mesh code.
+- **Size ladder:** only the 1024 B, 20 000 B and 65,536 B payloads were run through the real mesh
+  code.
+- **WiFi packet rate and first-pass delivery (NFR4, NFR5):** not met in simulation and not measured
+  on the boards ([results](testing/results/simulation/RESULTS.md)).
+- **Comms loop time (NFR1):** 137–199 ms in normal use and up to 601 ms under the overload test,
+  against a 5 ms design target ([LOG_SUMMARY.md](testing/results/2026-11-25-five-nodes/LOG_SUMMARY.md)).
+- **Trigger cooldown after 24.8 days without a capture:** found by `test_sensing`, not fixed
+  ([FAULTS.md](FAULTS.md#known-gaps)).
 
 ## Hardware acceptance checklist for live transfers
 

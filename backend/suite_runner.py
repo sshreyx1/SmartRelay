@@ -7,8 +7,9 @@ argument: it names a suite id and this module runs that suite's fixed steps. One
     pipeline   in-process: plays three simulated transfers through the real parser, then checks
                what the backend stored (radio choice, CRC, NACK and resend, relays, SIMULATED tag)
     backend    pytest backend/tests
-    host       CMake build of host/ and ctest: ALFP, mesh filtering, uplink, audio features and the
-               real lora_mesh.c / wifi_mesh.c over a fake radio with 20% loss
+    host       CMake build of host/ and ctest: ALFP, mesh filtering, uplink, audio features, capture
+               trigger and weather label, and the real lora_mesh.c / wifi_mesh.c over a fake radio
+               with 20% loss
     style      tools/check_style.sh: BARR-C:2018 layout, source rules, warnings-as-errors compile
     all        tools/run_all_tests.sh
 
@@ -107,8 +108,9 @@ SUITES: Dict[str, Suite] = {s.id: s for s in [
           "about 5 s"),
     Suite("host", "Firmware logic on the laptop (C)",
           "The firmware's own C code built for the laptop: packet formats and CRCs, ALFP transfers under loss "
-          "and corruption, duplicate and hop filtering, the USB uplink, audio features, and the real "
-          "lora_mesh.c and wifi_mesh.c relaying across processes with 20% loss.",
+          "and corruption, duplicate and hop filtering, the USB uplink, audio features, the capture "
+          "trigger and weather label, and the real lora_mesh.c and wifi_mesh.c relaying across "
+          "processes with 20% loss.",
           ["cmake", "cc"], _host_steps, "1 to 2 min the first time"),
     Suite("style", "BARR-C:2018 coding standard",
           "tools/check_style.sh: clang-format layout, the source-level BARR-C rules (tools/check_barrc.py) "
