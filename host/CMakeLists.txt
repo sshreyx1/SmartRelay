@@ -64,6 +64,15 @@ target_link_libraries(test_audio m)
 target_compile_options(test_audio PRIVATE -Wall ${SAN} -O1 -g)
 target_link_options(test_audio PRIVATE ${SAN})
 
+# The capture trigger and weather label: the real sensing.c and weather_tree.h,
+# with the Pico SDK and the sensor drivers replaced by the test (FR1, FR9)
+add_executable(test_sensing tests/test_sensing.c ${ROOT}/firmware/sensing/sensing.c)
+target_include_directories(test_sensing PRIVATE tests/fake_sensing ${ROOT}/common ${ROOT}/firmware/sensing
+  ${ROOT}/firmware/app ${ROOT}/third_party/sensors)
+target_link_libraries(test_sensing m)
+target_compile_options(test_sensing PRIVATE ${WARN} ${SAN} -O1 -g)
+target_link_options(test_sensing PRIVATE ${SAN})
+
 add_executable(experiments experiments/experiments.c)
 target_link_libraries(experiments sim)
 target_compile_options(experiments PRIVATE -Wall -Wextra -O2 -g ${SAN})
@@ -71,6 +80,7 @@ target_compile_options(experiments PRIVATE -Wall -Wextra -O2 -g ${SAN})
 enable_testing()
 add_test(NAME units COMMAND test_units)
 add_test(NAME audio_features COMMAND test_audio)
+add_test(NAME sensing COMMAND test_sensing)
 add_test(NAME transfer COMMAND test_transfer WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 add_test(NAME filtering COMMAND test_filtering WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
 add_test(NAME uplink COMMAND test_uplink WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
