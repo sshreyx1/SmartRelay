@@ -290,6 +290,8 @@ been run on all five boards.
 
 All files are in [`logs/`](logs/). Each line is
 `<seconds since window start> <console line>`, and `>>> sent 'k'` marks a key press.
+Per-node figures counted from all 53 logs (transfers, first-pass delivery, comms loop time, stacks,
+sensor reads) are in [LOG_SUMMARY.md](LOG_SUMMARY.md).
 
 | Test | Field node log(s) | Bridge log |
 |---|---|---|
